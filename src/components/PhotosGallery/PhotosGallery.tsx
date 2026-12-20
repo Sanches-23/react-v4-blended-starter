@@ -1,11 +1,18 @@
 import { Grid } from "@/components/Grid/Grid";
 import { PhotosGalleryItem } from "@/components/PhotosGalleryItem/PhotosGalleryItem";
+import type { Photo } from "@/types/photo";
 
-export function PhotosGallery() {
+type PhotosGalleryProps = {
+  photos: Photo[];
+  // onSelect: (photo: Photo) => void;
+};
+
+export function PhotosGallery({ photos }: PhotosGalleryProps) {
   return (
     <Grid>
-      {/* Елемент галереї для кожного фото */}
-      <PhotosGalleryItem />
+      {photos.map((photo) => (
+        <PhotosGalleryItem photo={photo} key={photo.id} />
+      ))}
     </Grid>
   );
 }

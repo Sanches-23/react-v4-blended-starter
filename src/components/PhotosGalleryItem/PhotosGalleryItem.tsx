@@ -1,17 +1,22 @@
 import { GridItem } from "@/components/GridItem/GridItem";
 import styles from "./PhotosGalleryItem.module.css";
+import type { Photo } from "@/types/photo";
 
-export function PhotosGalleryItem() {
+type PhotosGalleryItemProps = {
+  photo: Photo;
+};
+
+export function PhotosGalleryItem({ photo }: PhotosGalleryItemProps) {
   return (
     <GridItem>
       <div
         className={styles.thumb}
         style={{
-          backgroundColor: "avg_color",
-          borderColor: "avg_color",
+          backgroundColor: photo.avg_color,
+          borderColor: photo.avg_color,
         }}
       >
-        <img src="" alt="" />
+        <img src={photo.src.large} alt={photo.alt} />
       </div>
     </GridItem>
   );
