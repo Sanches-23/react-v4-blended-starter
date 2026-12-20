@@ -1,14 +1,42 @@
-import { Container } from "@/components/Container/Container";
-import { Form } from "@/components/Form/Form";
-import { Section } from "@/components/Section/Section";
+import {Container} from "@/components/Container/Container";
+import {Form} from "@/components/Form/Form";
+import {Section} from "@/components/Section/Section";
+import {toast, Toaster} from "sonner";
+import {getPhotos} from "@/services/photos.ts";
+import {useState} from "react";
+import type {Photo} from "@/types/photo.ts";
 
 export function App() {
-  return (
-    <Section>
-      <Container>
-        <Form />
-        {/* Loader, Text, PhotosGallery, Modal */}
-      </Container>
-    </Section>
-  );
+    const [photos, setPhotos] = useState<Photo[]>([]);
+    const [isLoading, setIsLoading] = useState(false);
+    const [isError, setIsError] = useState(false);
+
+    const handlerOnSubmit = async (search: string) => {
+        setPhotos([]);
+        setIsLoading(true);
+        setIsError(false);
+        try {
+            const data = await getPhotos(search);
+            if (data.length === 0) {
+                toast.error("No photos found for your request.");
+            }
+            setPhotos(data);
+        } catch {
+            setIsError(true);
+        } finally {
+            setIsLoading(false);
+        }
+    }
+
+    return (
+        <Section>
+            <Container>
+                <Form
+                    onSubmit={handlerOnSubmit}
+                />
+                {/* Loader, Text, PhotosGallery, Modal */}
+            </Container>
+            <Toaster/>
+        </Section>
+    );
 }
